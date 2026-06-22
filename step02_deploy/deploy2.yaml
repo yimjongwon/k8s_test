@@ -1,0 +1,17 @@
+apiVersion: apps/v1 # pod는 v1 이지만 deploy에서는 apps/v1 이다
+kind: Deployment # 리소스의 종류는 Deployment
+metadata:
+  name: httpd-deploy
+spec:
+  replicas: 2 # 배포되는 pod의 개수 설정 (defulat 값은 1)
+  selector:
+    matchLabels:
+      app: httpd-app
+  template:
+    metadata:
+      labels:
+        app: httpd-app
+    spec:
+      containers:
+      - name: httpd-ctn
+        image: httpd:alpine

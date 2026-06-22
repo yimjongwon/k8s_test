@@ -1,0 +1,24 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nginx-deploy 
+spec: 
+  replicas: 2
+  selector:
+    matchLabels:
+      app: web-app
+  template:
+    metadata:	
+      labels: 
+        app: web-app
+    spec:	
+      containers:	
+      - name: nginx-ctn	
+        image: nginx:latest	
+        volumeMounts:
+        - name: persistent-volume	
+          mountPath: /mount01   # 컨테이너 내부의 마운트 경로
+      volumes:
+      - name: persistent-volume	
+        persistentVolumeClaim:  # hostPath나 emptyDir 대신 미리 생성한 PVC를 참조
+          claimName: pvc01     # volume-test04-2-pvc.yml에서 생성한 PVC 이름

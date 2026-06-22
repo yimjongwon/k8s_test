@@ -1,0 +1,17 @@
+apiVersion: apps/v1 # pod는 v1 이지만 deploy에서는 apps/v1 이다
+kind: Deployment # 리소스의 종류는 Deployment
+metadata:
+  name: nginx-deploy
+spec:
+  replicas: 1 # 배포되는 pod의 개수 설정 (defulat 값은 1)
+  selector:
+    matchLabels:
+      app: web-app
+  template:
+    metadata:
+      labels:
+        app: web-app
+    spec:
+      containers:
+      - name: nginx-ctn
+        image: nginx:latest
