@@ -16,6 +16,6 @@ tar -zxvf market-app-0.1.0.tgz
 
 # tgz 파일을 생성하지 않고 바로 압축을 해제해서 원하는 경로에 넣을수도 있다.
 helm pull my-repo/market-app --untar --untardir ./charts
-
+helm pull my-repo/member-app --untar --untardir ./charts
 
 ```
